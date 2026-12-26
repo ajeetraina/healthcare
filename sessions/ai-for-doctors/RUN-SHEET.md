@@ -1,4 +1,4 @@
-# Run sheet: AI for doctors, in plain language
+# Run sheet: AI for Medical Practitioners
 
 45 minutes, 26 slides, for doctors with no computer background.
 Slides: https://healthcare.ajeetraina.com/sessions/ai-for-doctors/
