@@ -232,6 +232,21 @@
   .card .actions a.primary:hover { filter: brightness(1.08); }
   .card .actions a.ghost:hover { border-color: var(--accent-2); color: var(--accent-2); }
 
+  /* Sessions */
+  .session {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 56px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .session:hover { border-color: var(--accent); background: var(--card-hover); }
+  .session h3 { font-size: 22px; margin-bottom: 8px; }
+  .session p { color: var(--muted); max-width: 70ch; }
+  .session .open { color: var(--accent); font-weight: 600; margin-top: 14px; }
+
   /* Footer */
   footer {
     border-top: 1px solid var(--border);
@@ -266,6 +281,16 @@
       <div class="stat"><div class="num">100%</div><div class="label">Runs on-device / private</div></div>
       <div class="stat"><div class="num">99.5%</div><div class="label">Best model accuracy (mAP50)</div></div>
     </div>
+
+    <div class="section-head">
+      <h2>Sessions</h2>
+      <span>For doctors and practitioners</span>
+    </div>
+    <a class="session" href="/sessions/hugging-face-for-doctors/">
+      <h3>Hugging Face for Doctors</h3>
+      <p>Medical AI is bigger than ChatGPT. Learn how to find, judge and try open medical models such as MedGemma. 60 minutes, no coding.</p>
+      <p class="open">Open the session</p>
+    </a>
 
     <div class="section-head">
       <h2>Projects</h2>

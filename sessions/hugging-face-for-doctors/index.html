@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugging Face for Doctors: medical AI beyond ChatGPT</title>
+<meta name="description" content="A free 60-minute session for doctors and healthcare practitioners. Learn to find, judge and try open medical AI models such as MedGemma. No coding needed.">
+<link rel="canonical" href="https://healthcare.ajeetraina.com/sessions/hugging-face-for-doctors/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hugging Face for Doctors: medical AI beyond ChatGPT">
+<meta property="og:description" content="Find, judge and try open medical AI models such as MedGemma. 60 minutes, no coding.">
+<meta property="og:url" content="https://healthcare.ajeetraina.com/sessions/hugging-face-for-doctors/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1020'/%3E%3Cpath d='M50 22v56M22 50h56' stroke='%233ddc97' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b1020;--soft:#121a30;--card:#141d38;--border:#2a3860;--text:#e8edf7;--muted:#a9b6d3;--green:#3ddc97;--blue:#7fb2ff;--paper:#f7f5ee;--ink:#1c2230;--ink2:#545c6e;--warn:#ffc46b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:13px;padding-bottom:13px;font-size:14px;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}nav a:first-child{color:var(--green);font-weight:600}
+header{padding:72px 0 56px}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.08;letter-spacing:-.025em;font-weight:800;max-width:16ch;text-wrap:balance}
+.lead{font-size:20px;color:var(--muted);max-width:60ch;margin-top:20px}
+.facts{margin-top:26px;color:var(--text);font-size:16px}
+section{padding:56px 0;border-top:1px solid var(--border)}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.2;letter-spacing:-.015em;margin-bottom:14px;text-wrap:balance}
+h3{font-size:19px;line-height:1.35;margin-bottom:6px}
+p{max-width:68ch}p+p{margin-top:14px}
+.m{color:var(--muted)}.small{font-size:14px}
+.scroll{overflow-x:auto;margin:26px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--border)}
+th{font-size:14px;color:var(--muted);font-weight:600}
+tbody th{color:var(--text);font-size:15.5px}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.best{color:var(--green);font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+.three p{color:var(--muted);font-size:16px}
+.bars{margin:28px 0 20px;display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:center;font-size:15.5px}
+.track{display:flex;align-items:center;gap:10px;font-weight:700;font-variant-numeric:tabular-nums}
+.track i{display:block;height:22px;background:#48598a;border-radius:0 4px 4px 0;min-width:3px;flex:none}
+.bar.hit i{background:var(--green)}
+.leaflet{background:var(--paper);color:var(--ink);padding:36px 40px;margin:30px 0 20px;border-radius:3px;font-size:16px}
+.leaflet .top{border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+.leaflet .top strong{font-size:27px;letter-spacing:-.01em;display:block;line-height:1.2}
+.leaflet .top span,.leaflet dt small{color:var(--ink2)}
+.leaflet dl>div{display:grid;grid-template-columns:225px 1fr;gap:24px;padding:14px 0;border-bottom:1px solid #d6d2c4}
+.leaflet dl>div:last-child{border:0;padding-bottom:0}
+.leaflet dt{font-weight:700;line-height:1.4}.leaflet dt small{display:block;font-weight:400;font-size:14px}
+.leaflet a{color:#1d4fb0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 4px}
+button{font:inherit;cursor:pointer}
+.chips button{font-size:15px;padding:7px 15px;border-radius:99px;border:1px solid var(--border);background:var(--soft);color:var(--text)}
+.chips button:hover{border-color:var(--blue)}
+.chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#0b1020;font-weight:600}
+#models td:first-child{min-width:215px;overflow-wrap:anywhere}#models td:nth-child(2){min-width:280px}#models td:nth-child(3){min-width:150px}
+form{display:flex;gap:10px;margin-top:22px;max-width:620px}
+input{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius:8px;border:1px solid var(--border);background:var(--soft);color:var(--text)}
+form button{padding:11px 20px;border-radius:8px;border:0;background:var(--green);color:#0b1020;font-weight:700}
+#results{margin-top:18px;list-style:none}
+#results li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.steps{list-style:none;margin-top:26px}
+.steps>li{padding:22px 0;border-bottom:1px solid var(--border)}
+.steps p{color:var(--muted)}
+.steps .go{color:var(--text);margin-top:8px}
+.warn{border:1px solid var(--warn);border-radius:8px;padding:16px 20px;margin-top:24px;max-width:none}
+.warn b{color:var(--warn)}
+pre{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:12px 0}
+ol.checks{margin:24px 0 0 22px}ol.checks li{padding:0 0 16px 8px;max-width:68ch}ol.checks li::marker{color:var(--green);font-weight:700}
+.src{margin:16px 0 0 20px;font-size:15px}.src li{padding:3px 0}
+footer{border-top:1px solid var(--border);padding:32px 0 56px;color:var(--muted);font-size:14px}
+@media(max-width:720px){header{padding:48px 0 40px}section{padding:44px 0}.three{grid-template-columns:1fr;gap:22px}.bar{grid-template-columns:1fr;gap:4px}.leaflet{padding:26px 20px}.leaflet dl>div{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Session"><div class="wrap"><a href="/">Healthcare &amp; AI</a><a href="#why">Why</a><a href="#hf">Hugging Face</a><a href="#medgemma">MedGemma</a><a href="#finder">Find a model</a><a href="#try">Try it</a><a href="#safe">Safety</a><a href="#next">Next</a></div></nav>
+
+<div class="wrap">
+<header>
+<h1>Medical AI is bigger than ChatGPT</h1>
+<p class="lead">A session for doctors and healthcare practitioners. You will learn how to find open medical AI models on Hugging Face, how to judge them, and how to try MedGemma safely.</p>
+<p class="facts">60 minutes. No coding. Bring a laptop and a free <a href="https://huggingface.co/join">Hugging Face account</a>.</p>
+</header>
+
+<section id="why">
+<h2>One assistant, or a cabinet of tools?</h2>
+<p>ChatGPT is a general assistant. It is good at drafting letters, explaining topics and summarising text you are allowed to share. Keep using it for that.</p>
+<p>Medicine also has narrow jobs: reading a chest X-ray, outlining a tumour, transcribing dictation, removing names from a report. For these, there are models built for that one job, and many can run inside your own hospital.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>General assistant such as ChatGPT</th><th>Open medical model</th></tr></thead>
+<tbody>
+<tr><th scope="row">Good for</th><td>Writing, explaining, brainstorming</td><td>One defined task, such as X-ray features or dictation</td></tr>
+<tr><th scope="row">Where data goes</th><td>To the provider's servers, under the terms of your plan</td><td>Can stay on your own machine, if you run it there</td></tr>
+<tr><th scope="row">Version</th><td>The provider can change it</td><td>You can keep the exact version you tested</td></tr>
+<tr><th scope="row">Tuning on local cases</th><td>Limited</td><td>Often possible, if the licence allows it</td></tr>
+<tr><th scope="row">Work for you</th><td>Low. Open it and type</td><td>Higher. Someone must set it up, test it and maintain it</td></tr>
+</tbody></table></div>
+<p class="m">A medical label does not make a model better. In Google's own tests, a general model (Gemma 4 E4B) scored 74.0 on MedQA exam questions, above the older medical model MedGemma 1.5 at 69.1. Always check the evidence for your task.</p>
+</section>
+
+<section id="hf">
+<h2>What is Hugging Face?</h2>
+<p>It is a public website where researchers and companies share AI models, much like a journal library where you can also run the experiment. Three areas matter to you.</p>
+<div class="three">
+<div><h3><a href="https://huggingface.co/models?other=medical">Models</a></h3><p>The trained AI itself, ready to download. Each has a page called a model card.</p></div>
+<div><h3><a href="https://huggingface.co/datasets?other=medical">Datasets</a></h3><p>The images, notes and questions used to train and test models.</p></div>
+<div><h3><a href="https://huggingface.co/spaces?search=medical">Spaces</a></h3><p>Small demo apps that run in your browser. This is the easiest place to start.</p></div>
+</div>
+<h3 style="margin-top:44px">How many medical models are there?</h3>
+<div class="bars">
+<div class="bar"><span>Tagged "medical"</span><span class="track"><i style="width:82%"></i>8,379</span></div>
+<div class="bar"><span>100 or more downloads a month</span><span class="track"><i style="width:19.7%"></i>2,016</span></div>
+<div class="bar hit"><span>1,000 or more downloads a month</span><span class="track"><i style="width:5.6%"></i>576</span></div>
+</div>
+<p>So more than 500 medical models get at least 1,000 downloads a month. Uploaders add the "medical" tag themselves, and it is not a sign of clinical approval. About 1,660 of the 8,379 are compressed copies of other models, and about 1,820 had no downloads in the past month.</p>
+<p class="m small">Counted from the Hugging Face API on 26 December 2026.</p>
+</section>
+
+<section id="medgemma">
+<h2>Read a model card like a package insert</h2>
+<p>You would not prescribe a new drug without reading the insert. A model card answers the same questions. Here is the card for MedGemma 2, Google's open medical model, in that format.</p>
+<div class="leaflet">
+<div class="top"><strong>MedGemma 2</strong><span>Google. First released 3 December 2026. Two sizes: 4B and 26B.</span></div>
+<dl>
+<div><dt>What it is <small>Composition</small></dt><dd>A model built on Gemma 4 and trained further on de-identified medical images, audio and text. It takes text and images. The 4B size also takes short audio clips.</dd></div>
+<div><dt>What it is for <small>Indications</small></dt><dd>A starting point for developers building healthcare tools: image and report understanding, health record questions, medical text.</dd></div>
+<div><dt>What it is not for <small>Contraindications</small></dt><dd>It should not directly guide diagnosis, treatment or patient management without validation for that use. Treat every output as preliminary and verify it.</dd></div>
+<div><dt>Known problems <small>Adverse effects</small></dt><dd>It can state wrong or outdated medical facts. Groups, languages and devices missing from its training data may get worse results. Safety testing was mostly in English.</dd></div>
+<div><dt>Evidence <small>Trial data</small></dt><dd>Benchmark scores reported by Google. See the table below.</dd></div>
+<div><dt>Supply <small>Licence</small></dt><dd>Free to download after you log in and accept the Health AI Developer Foundations terms. This is not a standard open-source licence.</dd></div>
+</dl></div>
+<p class="small m">Our summary. Read the <a href="https://huggingface.co/google/medgemma-2-E4B-it">full model card</a> before you use it.</p>
+
+<h3 style="margin-top:44px">The newest version does not win everywhere</h3>
+<p>Here are Google's scores for three image tasks. Higher is better. At the 4B size, the older MedGemma 1.5 beats MedGemma 2 on all three.</p>
+<div class="scroll"><table>
+<thead><tr><th>Task</th><th class="n">MedGemma 1.5 4B</th><th class="n">MedGemma 2 4B</th><th class="n">MedGemma 2 26B</th><th class="n">Gemma 4 E4B (general)</th></tr></thead>
+<tbody>
+<tr><td>Chest X-ray findings (MIMIC-CXR, F1)</td><td class="n">89.5</td><td class="n">86.3</td><td class="n best">89.8</td><td class="n">74.2</td></tr>
+<tr><td>Pathology questions (PathMCQA, accuracy)</td><td class="n best">70.0</td><td class="n">63.3</td><td class="n">68.0</td><td class="n">42.7</td></tr>
+<tr><td>Skin questions (US-DermMCQA, accuracy)</td><td class="n">73.5</td><td class="n">68.5</td><td class="n best">77.2</td><td class="n">62.0</td></tr>
+</tbody></table></div>
+<p>On text the order flips: MedGemma 2 4B scores 82.3 on MedQA and 1.5 scores 69.1. For radiology dictation, the small speech model MedASR gets 5.4% of words wrong and MedGemma 2 4B gets 10.6% wrong. Pick by task, not by name.</p>
+<p class="m">These are tests run by the maker, not proof of benefit in patients.</p>
+</section>
+
+<section id="finder">
+<h2>Find a model for your job</h2>
+<p>A starter list. It is not a list of approved products. "Non-commercial" licences usually rule out use in a paid product, so check before you build.</p>
+<div class="chips" id="chips" role="group" aria-label="Filter by job"></div>
+<div class="scroll"><table id="models"><thead><tr><th>Model</th><th>What it does</th><th>Licence</th><th class="n">Downloads a month</th></tr></thead><tbody></tbody></table></div>
+<p class="m small">Licence labels and downloads as shown on Hugging Face on 26 December 2026. "Sign-in" means you must log in and accept terms first.</p>
+<h3 style="margin-top:44px">Search your own specialty</h3>
+<p>This searches Hugging Face live and sorts by downloads. Popular does not mean safe, so open the card and read it.</p>
+<form id="search"><input id="q" type="search" aria-label="Specialty or task" placeholder="ECG, retinal, mammography" required maxlength="60"><button>Search</button></form>
+<ul id="results" aria-live="polite"></ul>
+</section>
+
+<section id="try">
+<h2>Try it: 20 minutes, in the browser</h2>
+<p class="warn"><b>Never upload real patient data to a public demo.</b> That includes X-rays, reports, photos and voice notes, even if you removed the name. Use the sample cases provided.</p>
+<ol class="steps">
+<li><h3>1. Radiology Explainer</h3><p>MedGemma explains parts of a radiology report in simple language and points to the area on the image.</p><p class="go"><a href="https://huggingface.co/spaces/google/rad_explain">Open the demo</a>. Ask yourself: is the explanation right, and would a patient understand it?</p></li>
+<li><h3>2. Pre-visit intake</h3><p>MedGemma interviews a simulated patient and writes a report for the doctor.</p><p class="go"><a href="https://huggingface.co/spaces/google/appoint-ready">Open the demo</a>. Ask yourself: which question did it forget to ask?</p></li>
+<li><h3>3. Health record navigator</h3><p>An agent searches a long synthetic patient record and answers a question about it.</p><p class="go"><a href="https://huggingface.co/spaces/google/ehr-navigator-agent-with-medgemma">Open the demo</a>. Ask yourself: can you trace each fact back to the record?</p></li>
+</ol>
+<h3 style="margin-top:36px">For your IT team: run it locally</h3>
+<p>With Docker Model Runner turned on, this downloads a compressed community copy of MedGemma 1.5 4B and starts a text chat on your own computer.</p>
+<pre>docker model run hf.co/unsloth/medgemma-1.5-4b-it-GGUF</pre>
+<p class="m">After the download, prompts are processed on that machine. Compressed copies can behave differently from the original, so test the copy you plan to use. Google's terms still apply.</p>
+</section>
+
+<section id="safe">
+<h2>Six checks before a model goes near a patient</h2>
+<ol class="checks">
+<li><b>Task.</b> Does the model card describe your exact task, image type and patient group?</li>
+<li><b>Evidence.</b> Who tested it, on whose patients, and compared with what?</li>
+<li><b>Local test.</b> Have you tried it on your own past cases, with proper approval, and counted the misses as well as the hits?</li>
+<li><b>Privacy.</b> Where does the data go? Who can see it? Do you have consent or another legal basis?</li>
+<li><b>Licence.</b> Does it allow clinical or commercial use?</li>
+<li><b>Responsibility.</b> Which clinician checks each output, and what happens when the model is wrong?</li>
+</ol>
+<h3 style="margin-top:28px">If you practise in India</h3>
+<p>The regulator CDSCO released final guidance on medical device software on 21 July 2026. Software meant for diagnosis, monitoring or treatment can count as a medical device, and that includes AI. Software used only for education is outside it. If you build a diagnostic tool, you may take on a manufacturer's duties.</p>
+<p>The main duties under the digital personal data protection (DPDP) rules are due in May 2027. ICMR has published ethical guidelines for AI in healthcare since 2023.</p>
+<p class="m">This is general information, not legal advice. Speak to your ethics committee and legal team.</p>
+</section>
+
+<section id="next">
+<h2>Your task for this week</h2>
+<p>Choose one small, low-risk job that takes up your time. Find two models for it, read both cards, and answer the six checks for each. Bring your notes to the next session.</p>
+<p>Good first jobs: turning a report into plain language for teaching, transcribing a practice dictation, or searching research papers.</p>
+<h3 style="margin-top:40px">Sources</h3>
+<ul class="src">
+<li><a href="https://huggingface.co/google/medgemma-2-E4B-it">MedGemma 2 model card</a>, Google. All benchmark scores on this page come from here.</li>
+<li><a href="https://research.google/blog/next-generation-medical-image-interpretation-with-medgemma-15-and-medical-speech-to-text-with-medasr/">MedGemma 1.5 and MedASR</a>, Google Research</li>
+<li><a href="https://www.nature.com/articles/s41591-026-04626-w.pdf">An open vision-language model for diverse medical applications</a>, Nature Medicine, 2026</li>
+<li><a href="https://www.nishithdesai.com/default.aspx?id=15623">Summary of the CDSCO software guidance</a>, Nishith Desai Associates</li>
+<li><a href="https://chambers.com/practice-guides/guides/digital-healthcare-2026/india/trends-and-developments">Digital Healthcare 2026: India</a>, Chambers</li>
+<li><a href="https://www.icmr.gov.in/icmrobject/custom_data/pdf/Ethical-guidelines/Ethical_Guidelines_AI_Healthcare_2023.pdf">Ethical guidelines for AI in healthcare</a>, ICMR, 2023</li>
+<li><a href="https://docs.docker.com/ai/model-runner/get-started/">Docker Model Runner: get started</a>, Docker</li>
+</ul>
+</section>
+</div>
+<footer><div class="wrap">For education only. Nothing here is medical advice or an approved medical device. By <a href="https://github.com/ajeetraina">Ajeet Raina</a>. <a href="https://github.com/ajeetraina/healthcare">Source on GitHub</a>.</div></footer>
+
+<script>
+// [model id, job, description, licence, downloads a month, sign-in needed]
+const M=[
+["google/medgemma-2-E4B-it","General medical","Text, images and short audio. The smaller size, for local machines","Google health terms",26622,1],
+["google/medgemma-2-26B-A4B-it","General medical","Larger MedGemma 2 for a hospital server","Google health terms",20994,1],
+["google/medgemma-1.5-4b-it","General medical","Previous version. Still stronger on some image tasks","Google health terms",134422,1],
+["google/medsiglip-448","Medical images","Matches medical images with text labels. Useful for sorting and search","Google health terms",148948,1],
+["microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224","Medical images","Matches biomedical images with text","MIT",105940,0],
+["wanglab/medsam-vit-base","Medical images","Outlines a structure or lesion after you draw a box around it","Apache 2.0",9669,0],
+["microsoft/rad-dino","Radiology","Turns chest X-rays into features for building classifiers","See card",65879,0],
+["microsoft/maira-2","Radiology","Drafts chest X-ray findings, for research","See card",10861,1],
+["StanfordAIMI/CheXagent-2-3b","Radiology","Answers questions about chest X-rays","MIT",5585,0],
+["MahmoodLab/UNI2-h","Pathology","Turns tissue slide images into features for building classifiers","Non-commercial",45707,1],
+["MahmoodLab/CONCH","Pathology","Links tissue images with text descriptions","Non-commercial",150177,1],
+["prov-gigapath/prov-gigapath","Pathology","Works on whole-slide pathology images","Apache 2.0",25609,1],
+["YukunZhou/RETFound_mae_natureCFP","Eye, skin and heart","Base model for retinal photographs","See card",266,1],
+["redlessone/DermLIP_ViT-B-16","Eye, skin and heart","Matches skin images with text","Non-commercial",3764,1],
+["PULSE-ECG/PULSE-7B","Eye, skin and heart","Answers questions about ECG images","Apache 2.0",678,0],
+["google/medasr","Notes and dictation","Turns medical dictation into text","Google health terms",4623,1],
+["StanfordAIMI/stanford-deidentifier-base","Notes and dictation","Finds names, dates and other identifiers in reports so they can be removed","MIT",1440118,0],
+["emilyalsentzer/Bio_ClinicalBERT","Notes and dictation","Base model trained on clinical notes, for building text classifiers","MIT",2134526,0],
+["OpenMed/OpenMed-NER-PharmaDetect-SuperClinical-434M","Notes and dictation","Finds drug names in text","Apache 2.0",308412,0],
+["ncbi/MedCPT-Query-Encoder","Research","Powers meaning-based search over PubMed papers","See card",46394,0],
+["google/txgemma-9b-chat","Research","Answers questions about drug molecules, for drug discovery","Google health terms",448,1]
+];
+const chips=document.getElementById('chips'),tb=document.querySelector('#models tbody');
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const link=id=>{const a=el('a',id);a.href='https://huggingface.co/'+id.split('/').map(encodeURIComponent).join('/');return a};
+function show(job){
+  [...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===job));
+  tb.replaceChildren(...M.filter(m=>job==='All'||m[1]===job).map(m=>{
+    const r=el('tr'),a=el('td');a.append(link(m[0]));
+    r.append(a,el('td',m[2]),el('td',m[3]+(m[5]?'. Sign-in':'')),el('td',m[4].toLocaleString('en-US'),'n'));return r}));
+}
+['All',...new Set(M.map(m=>m[1]))].forEach(j=>{const b=el('button',j);b.type='button';b.onclick=()=>show(j);chips.append(b)});
+show('All');
+const out=document.getElementById('results');let run=0;
+document.getElementById('search').addEventListener('submit',async e=>{
+  e.preventDefault();const q=document.getElementById('q').value.trim();if(!q)return;
+  const me=++run;out.replaceChildren(el('li','Searching...'));
+  try{
+    const r=await fetch('https://huggingface.co/api/models?sort=downloads&direction=-1&limit=8&search='+encodeURIComponent(q));
+    if(!r.ok)throw 0;const d=await r.json();if(me!==run)return;
+    out.replaceChildren(...(d.length?d.map(m=>{const li=el('li');li.append(link(m.id),el('span',(m.downloads||0).toLocaleString('en-US')+' a month','m n'));return li}):[el('li','No models found. Try one simpler word, such as "xray" or "skin".')]));
+  }catch{if(me!==run)return;const li=el('li','Search is not available right now. '),a=el('a','Search on Hugging Face');a.href='https://huggingface.co/models?search='+encodeURIComponent(q);li.append(a);out.replaceChildren(li)}
+});
+</script>
+</body>
+</html>
