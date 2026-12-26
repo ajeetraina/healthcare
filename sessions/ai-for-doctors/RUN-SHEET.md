@@ -1,19 +1,19 @@
 # Run sheet: AI for doctors, in plain language
 
-45 minutes, 22 slides, for doctors with no computer background.
+45 minutes, 25 slides, for doctors with no computer background.
 Slides: https://healthcare.ajeetraina.com/sessions/ai-for-doctors/
 
 | Time | Slides | Part |
 | --- | --- | --- |
 | 0 to 8 | 1 to 6 | What AI is, and how it goes wrong |
-| 8 to 13 | 7 to 10 | Specialist models, Hugging Face and MedGemma |
-| 13 to 22 | 11 to 15 | Three examples and a model for each department |
-| 22 to 28 | 16 to 19 | The label, patient privacy, the traffic signal and the pilot |
-| 28 to 31 | 20 | Quiz, one click for each answer |
-| 31 to 41 | 21 | Pairs try one demo: 7 minutes to try, 3 to share |
-| 41 to 45 | 22 | One small task for the week, and questions |
+| 8 to 16 | 7 to 13 | Model sizes, ChatGPT and Gemini, Hugging Face, MedGemma |
+| 16 to 24 | 14 to 18 | Three examples and a model for each department |
+| 24 to 29 | 19 to 22 | The label, patient privacy, the traffic signal and the pilot |
+| 29 to 32 | 23 | Quiz, one click for each answer |
+| 32 to 42 | 24 | Pairs try one demo: 7 minutes to try, 3 to share |
+| 42 to 45 | 25 | One small task for the week, and questions |
 
-Running late? Skip slides 9 and 14.
+Running late? Skip slides 12 and 17.
 
 ## Before the session
 
